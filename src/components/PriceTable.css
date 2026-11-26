@@ -1,0 +1,224 @@
+.pt {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s5);
+}
+
+.pt-head h3 { margin: 0; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+.pt-head p { margin: var(--s1) 0 var(--s4); font-size: 13px; color: var(--ink-soft); }
+
+.pt-scroll { overflow-x: auto; margin: 0 calc(var(--s5) * -1); padding: 0 var(--s5); }
+
+.pt table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pt th:first-child { width: 34%; }
+
+.pt th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 0 var(--s3) var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pt td {
+  padding: var(--s3) var(--s3) var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  font-size: 14px;
+}
+.pt tr:last-child td { border-bottom: 0; }
+
+.pt .num { text-align: right; width: 150px; }
+
+/* A row briefly highlights after it changes, so the eye finds it */
+.pt tr[data-flash] td { animation: pt-flash 1.2s var(--ease); }
+@keyframes pt-flash {
+  from { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+}
+
+.pt-name { display: block; font-weight: 500; }
+.pt-grade { font-size: 13px; color: var(--ink-soft); }
+
+/* The price looks like text, but it's a button, with a hint on hover */
+.pt-price {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: var(--s2) var(--s3);
+  min-height: 40px;
+  cursor: text;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.pt-price:hover { border-color: var(--line); background: var(--bg); }
+
+.pt-edit { display: inline-flex; flex-direction: column; align-items: flex-end; gap: var(--s1); max-width: 100%; }
+
+.pt-edit input {
+  font: inherit;
+  font-size: 16px; /* 16px stops iPhones zooming in */
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  width: 120px;
+  min-height: 40px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.pt-edit input[aria-invalid='true'] {
+  border-color: var(--failed);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--failed) 15%, transparent);
+  animation: pt-shake 300ms var(--ease);
+}
+@keyframes pt-shake {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* The message wraps inside the price column, so it never pushes the field over the next cell */
+.pt-err { font-size: 12px; line-height: 1.35; color: var(--failed); text-align: right; }
+
+.pt-sug { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.pt-sug-main { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.pt-sug-line { display: flex; flex-wrap: wrap; align-items: center; }
+.pt-sug b { font-weight: 500; font-variant-numeric: tabular-nums; margin-right: var(--s3); }
+.pt-spark { color: var(--accent); margin-right: var(--s2); font-size: 12px; }
+.pt-sug-actions { display: flex; gap: var(--s1); }
+
+/* Confidence: three bars plus the words, so it never relies on colour alone */
+.pt-conf { display: inline-flex; align-items: center; gap: var(--s2); font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+.pt-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.pt-bars i { width: 3px; border-radius: 1px; background: var(--line); }
+.pt-bars i:nth-child(1) { height: 4px; }
+.pt-bars i:nth-child(2) { height: 7px; }
+.pt-bars i:nth-child(3) { height: 10px; }
+.pt-conf[data-level='low'] i:nth-child(1),
+.pt-conf[data-level='medium'] i:nth-child(-n + 2),
+.pt-conf[data-level='high'] i { background: var(--ink); }
+
+/* "Why this price?" looks like a link, and opens a small popover under it */
+.pt-whywrap { position: relative; }
+.pt-sug .pt-whybtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 28px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pt-sug .pt-whybtn:hover { background: none; color: var(--ink); }
+
+.pt-pop {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--s1));
+  left: 0;
+  width: 280px;
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 12%, transparent);
+  font-size: 13px;
+  animation: pt-up var(--dur) var(--ease);
+}
+.pt-pop ul { margin: 0; padding-left: var(--s4); }
+.pt-pop li + li { margin-top: var(--s1); }
+.pt-pop p { margin: var(--s3) 0 0; color: var(--ink-soft); }
+.pt-pop p + p { margin-top: var(--s1); }
+
+.pt-sug .pt-dismiss { border-color: transparent; font-weight: 400; color: var(--ink-soft); }
+.pt-sug .pt-dismiss:hover { color: var(--ink); }
+
+/* Thinking: the sparkle pulses while suggestions load */
+.pt-thinking { font-size: 13px; color: var(--ink-soft); }
+.pt-thinking .pt-spark { display: inline-block; animation: pt-pulse 900ms ease-in-out infinite alternate; }
+@keyframes pt-pulse { from { opacity: 0.25; transform: scale(0.8); } }
+
+.pt-sug button, .pt-undo button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 36px;
+  padding: 0 var(--s3);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur) var(--ease);
+}
+.pt-sug button:hover { background: var(--bg); }
+.pt-sug button:active, .pt-undo button:active { transform: scale(0.97); }
+
+.pt-none { font-size: 13px; color: var(--ink-soft); }
+
+/* Undo bar: a reserved slot, so the page doesn't jump when it appears */
+.pt-undo-slot { min-height: 52px; margin-top: var(--s4); }
+
+.pt-undo {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s2) var(--s2) var(--s2) var(--s4);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius);
+  font-size: 14px;
+  animation: pt-up var(--dur) var(--ease);
+}
+.pt-undo button { background: transparent; color: var(--surface); border-color: color-mix(in srgb, var(--surface) 30%, transparent); }
+.pt-undo kbd { font: inherit; font-weight: 400; opacity: 0.8; margin-left: var(--s1); }
+.pt-undo[data-paused] .pt-count { animation-play-state: paused; }
+.pt-undo { min-height: 52px; }
+.pt-undo button:hover { background: color-mix(in srgb, var(--surface) 12%, transparent); }
+
+/* The thin line that runs out with the 5 second undo window */
+.pt-count {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: pt-count linear forwards;
+}
+@keyframes pt-count { to { transform: scaleX(0); } }
+@keyframes pt-up { from { opacity: 0; transform: translateY(6px); } }
+
+/* Phones: each listing becomes a small card, suggestion underneath */
+@media (max-width: 600px) {
+  .pt thead { display: none; }
+  .pt tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
+  .pt tr:last-child { border-bottom: 0; }
+  .pt td { border: 0; padding: var(--s1) 0; }
+  .pt .num { width: auto; }
+  .pt td:last-child { grid-column: 1 / -1; }
+  .pt-sug { flex-wrap: wrap; }
+}
+
+/* Loading: four rows in the same columns as the real table */
+.pt-skel-row {
+  display: grid;
+  grid-template-columns: 34% 150px 1fr;
+  align-items: center;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.pt-skel-row:last-child { border-bottom: 0; }
+.pt-skel-row > :nth-child(2) { justify-self: end; margin-right: var(--s5); }

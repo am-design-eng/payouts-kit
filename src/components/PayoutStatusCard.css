@@ -1,0 +1,102 @@
+.psc {
+  --tone: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s5);
+  transition: border-color var(--dur) var(--ease);
+}
+
+/* Each state only changes one variable: the tone */
+.psc[data-status='processing'] { --tone: var(--accent); }
+.psc[data-status='paid'] { --tone: var(--paid); }
+.psc[data-status='failed'] { --tone: var(--failed); border-color: var(--failed); }
+
+.psc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.psc-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.psc-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tone);
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  padding: 1px var(--s2);
+  transition: color var(--dur) var(--ease);
+}
+
+.psc-amount {
+  margin: var(--s3) 0 var(--s1);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; /* digits keep the same width, so nothing jumps */
+}
+
+.psc-line {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  min-height: 1.5em;
+}
+
+.psc-track {
+  height: 4px;
+  background: var(--line);
+  border-radius: 99px;
+  margin-top: var(--s5);
+  overflow: hidden;
+}
+
+.psc-fill {
+  height: 100%;
+  background: var(--tone);
+  border-radius: inherit;
+  transition: width calc(var(--dur) * 2) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.psc-error {
+  margin-top: var(--s4);
+  padding: var(--s3) var(--s4);
+  background: var(--failed-bg);
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  animation: psc-in var(--dur) var(--ease);
+}
+
+.psc-error p { margin: 0; font-size: 14px; color: var(--failed); flex: 1 1 200px; }
+
+.psc-error button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 40px;
+  padding: 0 var(--s4);
+  border-radius: var(--radius);
+  border: 1px solid var(--failed);
+  background: var(--surface);
+  color: var(--failed);
+  cursor: pointer;
+}
+
+.psc-error button:hover { background: var(--failed); color: var(--surface); }
+.psc-error button:active { transform: scale(0.98); }
+
+@keyframes psc-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}

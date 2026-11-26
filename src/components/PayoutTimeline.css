@@ -1,0 +1,76 @@
+.ptl {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s5);
+}
+
+.ptl-title {
+  margin: 0 0 var(--s4);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.ptl-list { list-style: none; margin: 0; padding: 0; }
+
+.ptl-step {
+  --tone: var(--line);
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: var(--s3);
+  align-items: baseline;
+  padding-bottom: var(--s4);
+}
+.ptl-step:last-child { padding-bottom: 0; }
+
+/* The connecting line between dots */
+.ptl-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 16px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--tone);
+  transition: background-color var(--dur) var(--ease);
+}
+
+.ptl-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--tone);
+  background: var(--surface);
+  transform: translateY(1px);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.ptl-step[data-state='done'] { --tone: var(--ink); }
+.ptl-step[data-state='done'] .ptl-dot { background: var(--ink); }
+
+.ptl-step[data-state='now'] .ptl-dot { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.ptl-step[data-state='now'] .ptl-label { font-weight: 500; }
+
+.ptl-step[data-state='failed'] .ptl-dot { border-color: var(--failed); background: var(--failed); }
+.ptl-step[data-state='failed'] .ptl-label { color: var(--failed); font-weight: 500; }
+
+.ptl-step[data-state='next'] .ptl-label,
+.ptl-step[data-state='next'] .ptl-date { color: var(--ink-soft); }
+
+.ptl-label { font-size: 14px; }
+.ptl-date { font-size: 13px; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* A soft pulse on the current step, off for reduced motion (see index.css) */
+.ptl-step[data-state='now'] .ptl-dot { animation: ptl-pulse 1.6s var(--ease) infinite; }
+@keyframes ptl-pulse {
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+/* Loading: same rows as the real timeline, as grey blocks */
+.ptl-skel { display: grid; gap: var(--s4); }
+.ptl-skel-row { display: grid; grid-template-columns: 20px 1fr auto; gap: var(--s3); align-items: center; }
+
+/* The title here already has space under it */
+.ptl .sm { margin-top: calc(var(--s1) * -1); }

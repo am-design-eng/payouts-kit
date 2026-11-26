@@ -1,0 +1,32 @@
+.roll-row {
+  display: inline-flex;
+  line-height: 1.2em;
+  font-variant-numeric: tabular-nums; /* every digit is the same width, so nothing shifts */
+}
+
+.roll-char,
+.roll-digit {
+  height: 1.2em;
+}
+
+/* A one-digit window. The strip behind it holds 0 to 9 */
+.roll-digit {
+  overflow: hidden;
+}
+
+.roll-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--digit) * -1.2em));
+  transition: transform var(--roll-dur) var(--ease);
+  /* Cents move first, then each slot to the left follows, like an odometer */
+  transition-delay: calc((var(--slot) - 1) * 35ms);
+}
+
+.roll-strip span {
+  height: 1.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-strip { transition: none; }
+}

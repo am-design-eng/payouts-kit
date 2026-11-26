@@ -1,0 +1,31 @@
+.sm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+  margin-top: var(--s3);
+  padding: var(--s1) 0;
+}
+
+.sm-title { margin: 0; font-size: 15px; font-weight: 500; }
+.sm-body { margin: 0; font-size: 14px; color: var(--ink-soft); max-width: 44ch; }
+
+/* Errors get a thin coloured edge, plus the words. Never colour alone */
+.sm[data-tone='error'] { border-left: 2px solid var(--failed); padding-left: var(--s4); }
+
+.sm button {
+  margin-top: var(--s3);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 40px;
+  padding: 0 var(--s4);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease);
+}
+.sm button:hover { border-color: var(--ink-soft); }
+.sm button:active { transform: scale(0.98); }
