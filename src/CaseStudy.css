@@ -1,0 +1,60 @@
+.cs-intro {
+  margin: var(--s6) 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 56ch;
+}
+
+.cs-section {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--s4);
+  margin-top: var(--s6);
+  padding: var(--s5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.cs-count {
+  margin: 3px 0 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.cs-section h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.cs-section h3 {
+  margin: var(--s5) 0 var(--s1);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.cs-section p { margin: 0; max-width: 62ch; }
+
+.cs-decisions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s3);
+}
+
+/* The decision is the headline, the reason sits under it */
+.cs-decisions li {
+  padding-left: var(--s4);
+  border-left: 2px solid var(--accent);
+  max-width: 62ch;
+}
+.cs-decisions strong { display: block; font-weight: 500; }
+.cs-decisions span { color: var(--ink-soft); }
+
+@media (max-width: 600px) {
+  .cs-section { grid-template-columns: 1fr; gap: var(--s1); }
+}
